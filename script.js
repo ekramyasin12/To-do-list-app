@@ -104,7 +104,6 @@ function saveTasks() {
     localStorage.setItem("myTasks", JSON.stringify(tasks));
 }
 
-
 // 6. LOAD SAVED TASKS
 
 function loadTasks() {
