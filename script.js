@@ -5,7 +5,6 @@ const taskInput = document.getElementById("task-input");
 const addButton = document.getElementById("add-button");
 const taskList = document.getElementById("task-list");
 
-
 // 2. ADD A NEW TASK
 
 function addTask(taskText = taskInput.value.trim(), isCompleted = false) {
