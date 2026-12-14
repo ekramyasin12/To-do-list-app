@@ -1,0 +1,243 @@
+
+/* 1. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* 2. BODY BACKGROUND */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 90px 20px 30px;
+    background: linear-gradient(
+        135deg,
+        #101B33,
+        #1E3A5F
+    );
+}
+
+/* 3. MAIN CONTAINER */
+
+.todo-container {
+    width: 100%;
+    max-width: 455px;
+    min-height: 210px;
+    padding: 35px 25px;
+    background: #F7F9FC;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.3s ease;
+}
+
+.todo-container:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.30);
+}
+
+/* 4. HEADING */
+
+h2 {
+    color: #101B33;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: 0.3px;
+}
+
+
+/* 5. INPUT AREA */
+
+.input-area {
+    display: flex;
+    align-items: center;
+    background: #EEF2F7;
+    border: 2px solid #2563EB;
+    border-radius: 30px;
+    overflow: hidden;
+    transition: border 0.3s ease;
+}
+
+.input-area:focus-within {
+    border-color: #2563EB;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 22px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #101B33;
+    font-size: 14px;
+
+}
+
+
+/* 6. ADD BUTTON */
+
+.input-area button {
+    border: none;
+    outline: none;
+    background: #2563EB;
+    color: #FFFFFF;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+}
+
+.input-area button:hover {
+    background: #1D4ED8;
+    transform: scale(1.03);
+}
+
+.input-area button:active {
+    transform: scale(0.97);
+}
+
+
+/* 7. TASK LIST */
+
+#task-list {
+    list-style: none;
+    margin-top: 25px;
+}
+
+#task-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 5px;
+    color: #334155;
+    font-size: 15px;
+    border-bottom: 1px solid #E2E8F0;
+    transition: background 0.3s ease;
+}
+
+
+/* 8. TASK CONTENT */
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.task-text {
+    word-break: break-word;
+    line-height: 1.5;
+}
+
+
+/* 9. CHECK CIRCLE */
+
+.check-circle {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    border: 2px solid #94A3B8;
+    border-radius: 50%;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.completed .check-circle {
+    background: #2563EB;
+
+    border-color: #2563EB;
+
+    position: relative;
+}
+
+.completed .check-circle::after {
+    content: "✓";
+
+    color: #FFFFFF;
+
+    position: absolute;
+
+    left: 4px;
+    top: -1px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+/* 10. COMPLETED TASK */
+
+.completed .task-text {
+    text-decoration: line-through;
+
+    color: #94A3B8;
+}
+
+
+/* 11. DELETE BUTTON */
+
+.delete-button {
+    border: none;
+
+    background: transparent;
+
+    font-size: 23px;
+
+    color: #94A3B8;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.delete-button:hover {
+    color: #dc2121;
+
+    transform: scale(1.15);
+}
+
+/* 12. RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 60px 15px 25px;
+    }
+
+    .todo-container {
+        padding: 25px 18px;
+
+        border-radius: 14px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .input-area input {
+        padding: 15px;
+    }
+
+    .input-area button {
+        padding: 14px 25px;
+    }
+
+    #task-list li {
+        font-size: 15px;
+    }
+
+}
